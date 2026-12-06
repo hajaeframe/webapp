@@ -1,0 +1,28 @@
+# 체험단 모으기: 화 · 목 · 토 07:00 KST(= 월 · 수 · 금 22:00 UTC). 손으로도 돌릴 수 있다(Actions → crawl → Run workflow).
+# 이 파일의 원본은 studio_box/hajae_app/web/crawl.yml — deploy-web.sh 가 복사한다.
+name: crawl
+on:
+  schedule:
+    - cron: "0 22 * * 1,3,5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: crawl
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix crawl --no-audit --no-fund
+      - run: node crawl/crawl.mjs data/campaigns.json
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/campaigns.json
+          git diff --cached --quiet || git commit -m "체험단 모음 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git push
