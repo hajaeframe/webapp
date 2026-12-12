@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F4F6">
+<title>REVIEW.</title>
+<meta name="claude:search" content="블로그·인스타 체험단 사이트를 한곳에 모아 둔 바로가기 모음이다. 강남맛집, 리뷰노트, 리뷰플레이스, 레뷰 같은 사이트가 타일로 놓여 있고, 고르면 페이지 안의 웹뷰 영역에 그 사이트가 뜬다. 즐겨찾기, 최근 연 시각, 사이트 추가와 편집을 할 수 있다. 연한 하늘빛 그라데이션 바탕에 R. 로고와 시계가 있고 흰 판이 올라오는 모바일 앱 같은 화면이다. 체험단 모음, 북마크, 런처.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap">
+<style>
+:root{--bg:#f2f4f6;--surface:#fff;--line:#e5e8eb;--text:#191f28;--text-2:#4e5968;--text-3:#5f6b78;--text-4:#7a8591;--blue:#3182f6;--blue-press:#1b64da;--blue-weak:#e8f3ff;--red:#d22030;--btn:#1b64da;--btn-press:#1957c2;--yellow:#ffb400;--grey-btn:#f2f4f6;--back-1:#d9e5ff;--back-2:#e6edff;--back-3:#f2f6ff;--sheet:#fff;--tile:#f2f4f6;--tile-press:#e8ebee;--sheet-shadow:0 -18px 48px #16213a1a;--glow-1:#b2a0ff73;--glow-2:#8cd6ff73;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101013;--surface:#1c1c21;--line:#2c2c34;--text:#f2f2f5;--text-2:#c3c3c9;--text-3:#8d8d97;--text-4:#7f7f8a;--red:#ff5c68;--btn:#1d6be0;--btn-press:#1858c4;--blue:#3485fa;--blue-press:#5a9cfb;--blue-weak:#1b2a43;--grey-btn:#2c2c34;--back-1:#383b44;--back-2:#30333b;--back-3:#2a2c33;--sheet:#17181c;--tile:#222329;--tile-press:#2b2c33;--sheet-shadow:0 -1px 0 #ffffff0d,0 -18px 48px #00000059;--glow-1:#786ebe38;--glow-2:#5a96be2e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101013;--surface:#1c1c21;--line:#2c2c34;--text:#f2f2f5;--text-2:#c3c3c9;--text-3:#8d8d97;--text-4:#7f7f8a;--red:#ff5c68;--btn:#1d6be0;--btn-press:#1858c4;--blue:#3485fa;--blue-press:#5a9cfb;--blue-weak:#1b2a43;--grey-btn:#2c2c34;--back-1:#383b44;--back-2:#30333b;--back-3:#2a2c33;--sheet:#17181c;--tile:#222329;--tile-press:#2b2c33;--sheet-shadow:0 -1px 0 #ffffff0d,0 -18px 48px #00000059;--glow-1:#786ebe38;--glow-2:#5a96be2e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;padding:0;margin:0}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,var(--back-1) 0%,var(--back-2) 55%,var(--back-3) 100%)}
+.wordmark{font-family:Syne,"Pretendard Variable",sans-serif;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+.colon{display:inline-block;animation:2s step-end infinite colon-blink}
+@keyframes colon-blink{0%{opacity:1}50%{opacity:.12}}
+.ampm{display:flex;flex-direction:column;gap:.1em;font-size:.2em;line-height:1.05;letter-spacing:.02em}
+.ampm b{color:var(--text-4);font-weight:600}
+.ampm b.on{color:var(--text);font-weight:800}
+.top{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px max(24px,50% - 596px)}
+.brand{display:flex;align-items:center;gap:14px}
+.badge{width:56px;height:56px;flex:none;display:block;border-radius:14px;box-shadow:0 0 0 1px #16213a0f}
+.top .wordmark{font-size:clamp(24px,3.6vw,34px);white-space:nowrap}
+.clock{text-align:right}
+#hdate{margin:0 2px 4px 0;color:var(--text-2);font-size:17px;font-weight:600;letter-spacing:-.02em}
+#htime{margin:0;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:clamp(52px,8vw,76px);font-weight:700;line-height:1;letter-spacing:-.04em}
+@media (max-width:420px){.badge{width:44px;height:44px;border-radius:11px}.top .wordmark{font-size:19px}#htime{font-size:46px}#hdate{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="back" aria-hidden="true"></div>
+<header class="top">
+<div class="brand">
+<svg class="badge" viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e5ff"/><stop offset="1" stop-color="#f2f6ff"/></linearGradient></defs><rect width="180" height="180" rx="44" fill="url(#bg)"/><path fill="#16213a" d="M40 62h44c16 0 26 8 26 21 0 9-5 16-13 19l15 22H90L77 104H60v20H40zm20 16v12h22c5 0 8-2 8-6s-3-6-8-6z"/><rect x="118" y="112" width="21" height="12" fill="#3182f6"/></svg>
+<span class="wordmark">REVIEW.</span>
+</div>
+<div class="clock">
+<p id="hdate">&nbsp;</p>
+<h1 id="htime"><span><span id="hh">0</span><span class="colon">:</span><span id="mm">00</span></span><span class="ampm"><b id="am">AM</b><b id="pm">PM</b></span></h1>
+</div>
+</header>
+<style>
+.back:before,.back:after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.9}
+.back:before{background:radial-gradient(circle,var(--glow-1) 0%,transparent 65%);width:75vmax;height:75vmax;top:-30vmax;left:-25vmax;animation:26s ease-in-out infinite alternate glow-a}
+.back:after{background:radial-gradient(circle,var(--glow-2) 0%,transparent 65%);width:65vmax;height:65vmax;top:5vmax;right:-25vmax;animation:32s ease-in-out infinite alternate glow-b}
+@keyframes glow-a{50%{transform:translate(18vmax,10vmax) scale(1.15)}}
+@keyframes glow-b{50%{transform:translate(-16vmax,14vmax) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.back:before,.back:after,.colon{animation:none}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sheet-main{position:relative;z-index:1;background:var(--sheet);box-shadow:var(--sheet-shadow);border-radius:32px 32px 0 0;min-height:calc(100vh - 140px);padding:32px max(24px,50% - 596px) 120px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.bar h2{margin:0 auto 0 4px;font-size:20px;font-weight:700;display:flex;align-items:baseline;gap:8px}
+.cap{color:var(--text-3);font-size:13px;font-weight:500}
+.chip{height:36px;padding:0 14px;border-radius:18px;background:var(--grey-btn);color:var(--text-2);font-size:14px;font-weight:600}
+.chip.on{background:var(--text);color:var(--sheet)}
+.search{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:16px;background:var(--tile);margin-bottom:16px;color:var(--text-4)}
+.search input{flex:1;height:100%;font-size:16px;outline:none;color:var(--text)}
+.search input::placeholder{color:var(--text-4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.tile{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--tile);transition:transform .12s,background .15s;min-height:80px}
+.tile:active{background:var(--tile-press);transform:scale(.985)}
+.tile .ic{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:800}
+.tile .tx{display:flex;flex-direction:column;gap:2px;flex:1}
+.tile .nm{font-size:17px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tile .dm{color:var(--text-3);font-size:13px;overflow-wrap:anywhere}
+.tile .seen{color:var(--blue);font-size:12px;font-weight:600}
+.star{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--text-4);margin-right:-8px}
+.star.on{color:var(--yellow)}
+.star:active{background:var(--tile-press)}
+.editing .tile{box-shadow:inset 0 0 0 2px var(--blue)}
+.empty{grid-column:1/-1;color:var(--text-3);text-align:center;padding:48px 0;font-size:15px;line-height:1.6}
+.note{color:var(--text-3);font-size:13px;line-height:1.6;text-align:center;margin:32px auto 0;max-width:520px}
+.fab{position:fixed;z-index:41;right:28px;bottom:calc(16px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px #3182f6b3;transition:transform .2s,background .15s}
+.fab:active{background:var(--blue-press);transform:scale(.92)}
+.dim{position:fixed;inset:0;z-index:50;background:#00000073;display:flex;justify-content:center;align-items:center;padding:24px;animation:.2s fade}
+.dim[hidden]{display:none}
+.modal{width:100%;max-width:480px;background:var(--surface);border-radius:28px;padding:24px 20px 16px;position:relative;animation:.25s cubic-bezier(.2,.8,.2,1) pop}
+.modal h3{margin:4px 4px 16px;font-size:22px;font-weight:700}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--text-2)}
+.icon-btn:active{background:var(--grey-btn)}
+.modal-close{position:absolute;top:14px;right:14px}
+label{display:block;margin:0 4px 6px;color:var(--text-2);font-size:14px;font-weight:600}
+.field{width:100%;height:52px;padding:0 16px;border-radius:14px;background:var(--tile);font-size:16px;outline:none;margin-bottom:16px}
+.err{color:var(--red);font-size:13px;margin:-8px 4px 12px;min-height:0}
+.foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:8px;padding-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600;background:var(--btn);color:#fff}
+.btn:active{background:var(--btn-press)}
+.btn.grey{background:var(--grey-btn);color:var(--text-2)}
+.btn.red{background:var(--grey-btn);color:var(--red)}
+.foot .btn:last-child{margin-left:auto}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--text);color:var(--sheet);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;animation:.2s fade}
+.toast[hidden]{display:none}
+@keyframes fade{0%{opacity:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.96)}}
+@media(min-width:720px){.top,.sheet-main{padding-inline:max(40px,50% - 580px)}.sheet-main{padding-top:40px}}
+@media (max-width:600px){.fab{right:20px}.sheet-main{border-radius:28px 28px 0 0}}
+</style>
+<style>
+.sheet-main{padding-top:20px;padding-bottom:24px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 6px;border-radius:16px;background:var(--tile);font-size:15px;font-weight:600;color:var(--text-2);scroll-snap-align:start;white-space:nowrap}
+.tab .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.tab.on{background:var(--text);color:var(--sheet)}
+.tab.plus{padding:0 14px;color:var(--blue)}
+.editing .tab:not(.plus){box-shadow:inset 0 0 0 2px var(--blue)}
+.tool{display:flex;align-items:center;gap:8px;padding:0 4px}
+.tool .nm{font-size:18px;font-weight:700;margin-right:auto;display:flex;align-items:baseline;gap:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;background:var(--grey-btn);color:var(--text-2);font-size:14px;font-weight:600;flex:none}
+.tbtn.icon{width:40px;padding:0;justify-content:center}
+.tbtn.star.on{color:var(--yellow)}
+.view{position:relative;flex:1;height:calc(100dvh - 330px);min-height:480px;border-radius:24px;overflow:hidden;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line)}
+.view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.view .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-3);font-size:15px;text-align:center;padding:24px}
+.hint{margin:0 4px;color:var(--text-3);font-size:13px;line-height:1.6}
+.hint a{color:var(--blue);font-weight:600}
+@media(max-width:600px){.view{height:calc(100dvh - 300px);border-radius:20px}.fab{display:none}}
+</style>
+<main class="sheet-main" id="main">
+<div class="tabs" id="tabs" role="tablist" aria-label="체험단 사이트"></div>
+<div class="tool">
+<span class="nm" id="vName"></span>
+<button class="tbtn star icon" id="vFav" type="button" aria-label="즐겨찾기"></button>
+<button class="tbtn icon" id="vReload" type="button" aria-label="새로고침"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+<a class="tbtn" id="vOpen" target="_blank" rel="noopener">새 창</a>
+<button class="tbtn" id="editBtn" type="button">편집</button>
+</div>
+<div class="view" id="view"><div class="ph" id="ph">위에서 사이트를 골라 주세요.</div></div>
+<p class="hint" id="hint">화면이 비어 있거나 연결을 거부했다고 나오면, 그 사이트가 다른 페이지 안에 띄우는 걸 막은 거예요. 그럴 땐 <a id="hintOpen" target="_blank" rel="noopener">새 창으로 열기</a>를 눌러 주세요.</p>
+</main>
+
+
+<button class="fab" id="fab" type="button" aria-label="사이트 추가"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<div class="dim" id="dlg" hidden>
+<form class="modal" id="form" role="dialog" aria-modal="true" aria-labelledby="dlgH" novalidate>
+<button class="icon-btn modal-close" id="dlgClose" type="button" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<h3 id="dlgH">사이트 추가</h3>
+<label for="fName">이름</label>
+<input class="field" id="fName" maxlength="30" placeholder="예: 리뷰노트" autocomplete="off">
+<label for="fUrl">주소</label>
+<input class="field" id="fUrl" inputmode="url" placeholder="예: reviewnote.co.kr" autocomplete="off">
+<p class="err" id="fErr"></p>
+<div class="foot" id="foot">
+<button class="btn red" id="delBtn" type="button">삭제</button>
+<button class="btn" type="submit">저장</button>
+</div>
+</form>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const DAYS=["일","월","화","수","목","금","토"];
+const KEY="review-hub-v1";
+const COLORS=["#3182f6","#8a5cf6","#03b26c","#fe9800","#f04452","#00a68c","#e14fa3","#4b5bd6"];
+const DEFAULT=[
+ ["강남맛집","https://xn--939au0g4vj8sq.net/"],
+ ["리뷰노트","https://www.reviewnote.co.kr/"],
+ ["리뷰플레이스","https://www.reviewplace.co.kr/"],
+ ["레뷰","https://www.revu.net/"],
+ ["디너의여왕","https://dinnerqueen.net/"],
+ ["서울오빠","https://www.seoulouba.co.kr/"],
+ ["미블","https://www.mrblog.net/"],
+ ["놀러와체험단","https://www.cometoplay.kr/"],
+ ["링블","https://www.ringble.co.kr/"],
+ ["포블로그","https://4blog.net/"],
+ ["체험뷰","https://chvu.co.kr/"],
+ ["모두의블로그","https://www.modublog.co.kr/"]
+].map(([name,url],i)=>({id:"d"+i,name,url,fav:false,seen:0,c:COLORS[i%COLORS.length]}));
+
+let store=null;try{localStorage.setItem("__t","1");localStorage.removeItem("__t");store=localStorage}catch(e){}
+let sites;try{sites=JSON.parse(store&&store.getItem(KEY))}catch(e){}
+if(!Array.isArray(sites))sites=DEFAULT.map(s=>({...s}));
+const save=()=>{try{store&&store.setItem(KEY,JSON.stringify(sites))}catch(e){}};
+let filter="all",editing=false,cur=null;
+
+function tick(){const d=new Date(),h=d.getHours();$("hh").textContent=h%12||12;$("mm").textContent=pad(d.getMinutes());$("am").classList.toggle("on",h<12);$("pm").classList.toggle("on",h>=12);$("hdate").textContent=(d.getMonth()+1)+"월 "+d.getDate()+"일 "+DAYS[d.getDay()]+"요일";$("htime").setAttribute("aria-label",(h<12?"오전 ":"오후 ")+(h%12||12)+"시 "+d.getMinutes()+"분")}
+tick();setInterval(tick,1000);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function host(u){try{const h=new URL(u).hostname.replace(/^www\./,"");return h==="xn--939au0g4vj8sq.net"?"강남맛집.net":h}catch(e){return u}}
+function ago(t){if(!t)return"";const m=Math.round((Date.now()-t)/6e4);if(m<1)return"방금 열었어요";if(m<60)return m+"분 전에 열었어요";const h=Math.round(m/60);if(h<24)return h+"시간 전에 열었어요";const d=Math.round(h/24);return d<30?d+"일 전에 열었어요":""}
+function normUrl(v){v=v.trim();if(!v)return null;if(!/^https?:\/\//i.test(v))v="https://"+v;try{const u=new URL(v);if(!u.hostname.includes("."))return null;return u.href}catch(e){return null}}
+const STAR='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></svg>';
+let active=null;try{active=store&&store.getItem(KEY+"-active")}catch(e){}
+function render(){
+ const list=[...sites].sort((a,b)=>b.fav-a.fav);
+ $("main").classList.toggle("editing",editing);
+ $("tabs").innerHTML=list.map(s=>'<button class="tab'+(s.id===active&&!editing?" on":"")+'" type="button" role="tab" aria-selected="'+(s.id===active)+'" data-id="'+esc(s.id)+'"><span class="ic" style="background:'+esc(s.c)+'">'+esc(s.name.slice(0,1))+'</span>'+(s.fav?'★ ':'')+esc(s.name)+'</button>').join("")+'<button class="tab plus" type="button" id="addTab">+ 추가</button>';
+ const s=sites.find(x=>x.id===active);
+ $("vName").innerHTML=s?esc(s.name)+' <span class="cap">'+esc(host(s.url))+'</span>':'';
+ $("vFav").innerHTML=STAR;$("vFav").classList.toggle("on",!!(s&&s.fav));$("vFav").hidden=!s;$("vReload").hidden=!s;$("vOpen").hidden=!s;
+ if(s){$("vOpen").href=s.url;$("hintOpen").href=s.url}
+}
+function show(id,force){
+ const s=sites.find(x=>x.id===id);if(!s)return;
+ active=id;try{store&&store.setItem(KEY+"-active",id)}catch(e){}
+ s.seen=Date.now();save();
+ let f=$("view").querySelector("iframe");
+ if(!f){f=document.createElement("iframe");f.title="체험단 사이트";f.referrerPolicy="no-referrer-when-downgrade";f.allow="clipboard-write";$("view").appendChild(f)}
+ $("ph").hidden=true;
+ if(force||f.dataset.src!==s.url){f.dataset.src=s.url;f.src=s.url}
+ render();
+ const t=[...$("tabs").querySelectorAll("[data-id]")].find(b=>b.dataset.id===id);t&&t.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+}
+$("tabs").addEventListener("click",e=>{
+ if(e.target.closest("#addTab")){open(null);return}
+ const t=e.target.closest("[data-id]");if(!t)return;
+ if(editing)open(sites.find(x=>x.id===t.dataset.id));else show(t.dataset.id);
+});
+$("tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const b=[...$("tabs").querySelectorAll("[data-id]")];const i=b.indexOf(document.activeElement);if(i<0)return;const n=b[(i+(e.key==="ArrowRight"?1:b.length-1))%b.length];n.focus()});
+$("vFav").onclick=()=>{const s=sites.find(x=>x.id===active);if(s){s.fav=!s.fav;save();render()}};
+$("vReload").onclick=()=>active&&show(active,true);
+$("editBtn").onclick=()=>{editing=!editing;$("editBtn").textContent=editing?"완료":"편집";render();if(editing)toast("고칠 사이트를 눌러 주세요")};
+let lastFocus=null;
+function open(s){cur=s||null;lastFocus=document.activeElement;$("dlgH").textContent=s?"사이트 고치기":"사이트 추가";$("fName").value=s?s.name:"";$("fUrl").value=s?s.url:"";$("fErr").textContent="";$("delBtn").hidden=!s;$("dlg").hidden=false;$("fName").focus()}
+function close(){$("dlg").hidden=true;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$("fab").onclick=()=>open(null);
+$("dlgClose").onclick=close;
+$("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dlg").hidden)close()});
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("fName").value.trim(),url=normUrl($("fUrl").value);
+ if(!name){$("fErr").textContent="이름을 적어 주세요.";return}
+ if(!url){$("fErr").textContent="주소를 확인해 주세요.";return}
+ if(cur){cur.name=name;cur.url=url}else sites.push({id:Date.now().toString(36),name,url,fav:false,seen:0,c:COLORS[sites.length%COLORS.length]});
+ save();render();close();toast(cur?"고쳤어요":"추가했어요");
+});
+let delAsk=false;
+$("delBtn").onclick=()=>{if(!cur)return;if(!delAsk){delAsk=true;$("delBtn").textContent="한 번 더 누르면 삭제";setTimeout(()=>{delAsk=false;$("delBtn").textContent="삭제"},3000);return}
+ sites=sites.filter(s=>s!==cur);if(cur.id===active){active=null;const f=$("view").querySelector("iframe");f&&f.remove();$("ph").hidden=false}delAsk=false;$("delBtn").textContent="삭제";save();render();close();toast("삭제했어요")};
+let tt;function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,1800)}
+if(active&&sites.some(s=>s.id===active))show(active);else if(sites[0])show([...sites].sort((a,b)=>b.fav-a.fav)[0].id);else render();
+}
+</script>
+</body>
+</html>
